@@ -1,0 +1,32 @@
+# SSH tunnel configuration
+# Usage:
+#   Agent: ./goaway_agent --config config/ssh_tunnel.yaml
+# Note: Supports ProxyJump multi-hop cascading, SSH over HTTPS,
+#       certificate authentication, and ControlMaster multiplexing
+
+# Active mode target node address
+connect: "192.168.1.100:9999"
+
+# Communication encryption key
+secret: "123"
+
+# Upstream protocol type (SSH)
+upstream: "ssh"
+
+# SSH ProxyJump chain (comma-separated user@host:port)
+ssh_proxyjump: "user1@jump1.example.com:22,user2@jump2.example.com:22"
+
+# Wrap SSH in HTTPS tunnel for deep packet inspection evasion
+ssh_over_https: true
+
+# SSH certificate file path for key-based authentication
+ssh_cert: "/home/user/.ssh/id_rsa-cert.pub"
+
+# Enable SSH ControlMaster multiplexing for connection reuse
+ssh_mux: true
+
+# Reconnect interval in seconds
+reconnect: 30
+
+# Log level
+log_level: "warn"

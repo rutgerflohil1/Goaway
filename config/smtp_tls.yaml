@@ -1,0 +1,50 @@
+# SMTP + TLS + heartbeat configuration
+# Usage:
+#   Admin: ./goaway_admin --config config/smtp_tls.yaml
+#   Agent: ./goaway_agent --config config/smtp_tls.yaml
+# Note: Both admin and agent must use SMTP simultaneously
+
+# Passive mode listening address
+listen: "1592"
+
+# Communication encryption key
+secret: "123"
+
+# Downstream protocol type (smtp for traffic disguise)
+downstream: "smtp"
+
+# Enable SMTP disguise (equivalent to downstream: "smtp")
+smtp: true
+
+# Custom SMTP domain for disguise
+smtp_domain: "mail.example.com"
+
+# SMTP send jitter in milliseconds (default: 60)
+smtp_jitter: 120
+
+# Enable TLS encryption
+tls_enable: true
+
+# TLS SNI / WebSocket domain name
+domain: "mail.example.com"
+
+# TLS certificate file path
+cert_file: "config/server.crt"
+
+# TLS key file path
+key_file: "config/server.key"
+
+# Enable heartbeat packets
+heartbeat: true
+
+# Heartbeat interval in seconds
+heartbeat_interval: 30
+
+# Agent delayed online: random wait 0~N seconds before first connection
+delay: 120
+
+# Log level
+log_level: "warn"
+
+# Bandwidth limit
+bandwidth: "500KB"

@@ -1,0 +1,34 @@
+# VMess protocol configuration
+# Usage:
+#   Agent: ./goaway_agent --config config/vmess.yaml
+# Note: VMess supports AES-128-GCM/Chacha20-Poly1305 encryption
+
+# Active mode target node address
+connect: "192.168.1.100:9999"
+
+# Communication encryption key
+secret: "123"
+
+# Upstream protocol type (VMess)
+upstream: "vmess"
+
+# VMess protocol UUID
+vmess_uuid: "12345678-1234-1234-1234-123456789abc"
+
+# VMess alter ID (default: 0)
+vmess_alterid: 0
+
+# VMess security: aes-128-gcm / chacha20-poly1305 / auto
+vmess_security: "aes-128-gcm"
+
+# Enable TLS (recommended for VMess)
+tls_enable: true
+
+# TLS SNI domain name
+domain: "vmess.example.com"
+
+# Reconnect interval in seconds
+reconnect: 30
+
+# Log level
+log_level: "warn"

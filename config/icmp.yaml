@@ -1,0 +1,33 @@
+# ICMP tunnel configuration
+# Usage:
+#   Admin: ./goaway_admin --config config/icmp.yaml
+#   Agent: ./goaway_agent --config config/icmp.yaml
+# Note: For extreme scenarios where only ICMP is allowed;
+#       encapsulates proxy traffic in ICMP Echo packets
+
+# Passive mode listening address
+listen: "9999"
+
+# Communication encryption key
+secret: "123"
+
+# Downstream protocol type (ICMP)
+downstream: "icmp"
+
+# ICMP tunnel server address (0.0.0.0 for admin listener)
+icmp_server: "0.0.0.0"
+
+# ICMP tunnel packet size in bytes (default: 1024)
+icmp_size: 1024
+
+# Enable heartbeat
+heartbeat: true
+
+# Heartbeat interval in seconds
+heartbeat_interval: 30
+
+# Reconnect interval in seconds
+reconnect: 30
+
+# Log level
+log_level: "warn"

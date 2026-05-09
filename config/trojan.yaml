@@ -1,0 +1,41 @@
+# Trojan protocol configuration
+# Usage:
+#   Admin: ./goaway_admin --config config/trojan.yaml
+#   Agent: ./goaway_agent --config config/trojan.yaml
+# Note: Trojan fully reuses TLS/HTTPS traffic characteristics
+
+# Passive mode listening address
+listen: "443"
+
+# Communication encryption key
+secret: "123"
+
+# Downstream protocol type (Trojan)
+downstream: "trojan"
+
+# Trojan protocol password (SHA224 hash authentication)
+trojan_pass: "mypassword"
+
+# Trojan TLS SNI domain name
+trojan_sni: "example.com"
+
+# Enable TLS (required for Trojan)
+tls_enable: true
+
+# TLS certificate file path
+cert_file: "config/server.crt"
+
+# TLS key file path
+key_file: "config/server.key"
+
+# TLS SNI domain
+domain: "example.com"
+
+# Enable heartbeat
+heartbeat: true
+
+# Heartbeat interval in seconds
+heartbeat_interval: 30
+
+# Log level
+log_level: "warn"

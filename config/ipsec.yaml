@@ -1,0 +1,41 @@
+# IPSec (IKEv2) layer-3 tunnel configuration
+# Usage:
+#   Admin: ./goaway_admin --config config/ipsec.yaml
+#   Agent: ./goaway_agent --config config/ipsec.yaml
+# Note: Compliance-grade, AES-256-GCM strong encryption, NAT traversal
+
+# Passive mode listening address
+listen: "9999"
+
+# Communication encryption key
+secret: "123"
+
+# Downstream protocol type (IPSec)
+downstream: "ipsec"
+
+# IPSec pre-shared key
+ipsec_presharedkey: "mypsk1234567890"
+
+# IPSec left certificate path
+ipsec_leftcert: "/etc/ipsec.d/certs/left.pem"
+
+# IPSec right certificate path
+ipsec_rightcert: "/etc/ipsec.d/certs/right.pem"
+
+# IPSec IKE proposal (default: aes256gcm16-sha2_256-modp2048)
+ipsec_ike: "aes256gcm16-sha2_256-modp2048"
+
+# IPSec ESP proposal (default: aes256gcm16-sha2_256)
+ipsec_esp: "aes256gcm16-sha2_256"
+
+# Enable heartbeat
+heartbeat: true
+
+# Heartbeat interval in seconds
+heartbeat_interval: 30
+
+# Reconnect interval in seconds
+reconnect: 30
+
+# Log level
+log_level: "warn"

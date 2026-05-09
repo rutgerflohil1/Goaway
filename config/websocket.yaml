@@ -1,0 +1,34 @@
+# WebSocket with custom path and bandwidth limit
+# Usage:
+#   Admin: ./goaway_admin --config config/websocket.yaml
+#   Agent: ./goaway_agent --config config/websocket.yaml
+
+# Passive mode listening address
+listen: "8080"
+
+# Communication encryption key
+secret: "123"
+
+# Downstream protocol type (WebSocket)
+downstream: "ws"
+
+# WebSocket upgrade path (default: /api/v1/stream)
+ws_path: "/api/chat"
+
+# WebSocket sub-protocol
+ws_protocol: "binary"
+
+# Bandwidth limit (supports KB/MB/GB)
+bandwidth: "100KB"
+
+# Enable TLS for WebSocket (recommended)
+tls_enable: true
+
+# TLS SNI domain name
+domain: "ws.example.com"
+
+# Log level
+log_level: "info"
+
+# Log file path
+log_file: "goaway.log"

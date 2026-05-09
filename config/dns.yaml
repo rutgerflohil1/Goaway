@@ -1,0 +1,33 @@
+# DNS tunnel configuration
+# Usage:
+#   Agent: ./goaway_agent --config config/dns.yaml
+# Note: Supports DoH/DoT encrypted DNS forwarding and DNS packet
+#       encapsulation for proxy traffic
+
+# Active mode target node address
+connect: "192.168.1.100:9999"
+
+# Communication encryption key
+secret: "123"
+
+# Upstream protocol type (DNS)
+upstream: "dns"
+
+# DNS tunnel domain name (must be a domain you control)
+dns_domain: "tunnel.example.com"
+
+# Use DNS over HTTPS (DoH) for encrypted DNS queries
+dns_doh: true
+
+# Use DNS over TLS (DoT) for encrypted DNS queries
+# Note: DoH and DoT are mutually exclusive, enable only one
+dns_dot: false
+
+# DNS upstream server address
+dns_upstream: "dns.google"
+
+# Reconnect interval in seconds
+reconnect: 30
+
+# Log level
+log_level: "warn"

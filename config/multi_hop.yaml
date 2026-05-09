@@ -1,0 +1,59 @@
+# Multi-hop network configuration
+# Usage:
+#   Admin: ./goaway_admin --config config/multi_hop.yaml
+#   Agent-1: ./goaway_agent --config config/multi_hop.yaml
+# Note: Demonstrates a multi-level proxy chain with mixed protocols
+
+# Passive mode listening address
+listen: "9999"
+
+# Communication encryption key (must be consistent across all nodes)
+secret: "mypassword"
+
+# Downstream protocol type for child nodes
+downstream: "smtp"
+
+# Upstream protocol type for parent node
+upstream: "ws"
+
+# WebSocket upgrade path
+ws_path: "/api/v1/stream"
+
+# Enable TLS encryption
+tls_enable: true
+
+# TLS SNI domain name
+domain: "proxy.example.com"
+
+# TLS certificate file path
+cert_file: "config/server.crt"
+
+# TLS key file path
+key_file: "config/server.key"
+
+# SMTP domain for downstream disguise
+smtp_domain: "mail.example.com"
+
+# SMTP send jitter in milliseconds
+smtp_jitter: 80
+
+# Enable heartbeat packets
+heartbeat: true
+
+# Heartbeat interval in seconds
+heartbeat_interval: 30
+
+# Reconnect interval in seconds
+reconnect: 60
+
+# Bandwidth limit
+bandwidth: "1MB"
+
+# Log level
+log_level: "warn"
+
+# Log file path
+log_file: "goaway.log"
+
+# Graceful shutdown timeout in seconds
+grace_timeout: 10

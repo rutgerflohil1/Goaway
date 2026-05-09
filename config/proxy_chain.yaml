@@ -1,0 +1,40 @@
+# Proxy chain configuration (SOCKS5/HTTP)
+# Usage:
+#   Agent: ./goaway_agent --config config/proxy_chain.yaml
+# Note: Connect to parent node through SOCKS5 or HTTP proxy
+
+# Active mode target node address
+connect: "192.168.1.100:9999"
+
+# Communication encryption key
+secret: "123"
+
+# SOCKS5 proxy address
+socks5_proxy: "127.0.0.1:1080"
+
+# SOCKS5 proxy username (optional)
+socks5_proxyu: "proxyuser"
+
+# SOCKS5 proxy password (optional)
+socks5_proxyp: "proxypass"
+
+# HTTP proxy address (alternative to SOCKS5)
+# http_proxy: "http://127.0.0.1:8080"
+
+# Upstream protocol type
+upstream: "ws"
+
+# WebSocket upgrade path
+ws_path: "/api/v1/stream"
+
+# Enable TLS
+tls_enable: true
+
+# TLS SNI domain name
+domain: "proxy.example.com"
+
+# Reconnect interval in seconds
+reconnect: 30
+
+# Log level
+log_level: "warn"

@@ -1,0 +1,20 @@
+# Basic admin node configuration
+# Usage: ./goaway_admin --config config/basic.yaml
+
+# Passive mode listening address
+listen: "9999"
+
+# Communication encryption key (must be consistent across all nodes)
+secret: "mypassword"
+
+# Enable heartbeat packets
+heartbeat: true
+
+# Heartbeat interval in seconds (default: 10)
+heartbeat_interval: 30
+
+# Log level: silent/error/warn/info/debug
+log_level: "warn"
+
+# Graceful shutdown timeout in seconds (default: 5)
+grace_timeout: 5

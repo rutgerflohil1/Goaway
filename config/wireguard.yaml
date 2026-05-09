@@ -1,0 +1,41 @@
+# WireGuard layer-3 tunnel configuration
+# Usage:
+#   Admin: ./goaway_admin --config config/wireguard.yaml
+#   Agent: ./goaway_agent --config config/wireguard.yaml
+# Note: Lightweight high-performance, native ChaCha20-Poly1305 encryption
+
+# Passive mode listening address
+listen: "9999"
+
+# Communication encryption key
+secret: "123"
+
+# Downstream protocol type (WireGuard)
+downstream: "wireguard"
+
+# WireGuard private key (base64 encoded)
+wg_privatekey: "YAnA5k3jl3R/wEW4Mz0g3kQ6E7L7l7l7l7l7l7l7l7k="
+
+# WireGuard peer public key (base64 encoded)
+wg_publickey: "XjR1DjK3jlR/wEW4Mz0g3kQ6E7L7l7l7l7l7l7l7l7k="
+
+# WireGuard peer endpoint address
+wg_endpoint: "192.168.1.100:51820"
+
+# WireGuard allowed IPs (default: 0.0.0.0/0)
+wg_allowedips: "0.0.0.0/0"
+
+# WireGuard local listen port
+wg_listenport: 51820
+
+# WireGuard keepalive interval in seconds (default: 25)
+wg_keepalive: 25
+
+# Enable heartbeat
+heartbeat: true
+
+# Heartbeat interval in seconds
+heartbeat_interval: 30
+
+# Log level
+log_level: "warn"

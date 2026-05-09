@@ -1,0 +1,29 @@
+# Port reuse configuration
+# Usage:
+#   Agent: ./goaway_agent --config config/port_reuse.yaml
+# Note: Supports SO_REUSEPORT/SO_REUSEADDR mode (Windows/macOS)
+#       and IPTABLES mode (Linux, requires root)
+
+# Communication encryption key
+secret: "123"
+
+# Port reuse IP address (target service IP)
+rehost: "192.168.0.105"
+
+# Port reuse port number (target service port)
+report: "80"
+
+# Passive mode listening address (for IPTABLES mode)
+# listen: "10000"
+
+# Enable heartbeat
+heartbeat: true
+
+# Heartbeat interval in seconds
+heartbeat_interval: 30
+
+# Reconnect interval in seconds
+reconnect: 60
+
+# Log level
+log_level: "warn"
